@@ -4,10 +4,10 @@ workflows:
     scripts:
       - name: Build Debug APK
         script: |
-          set -e
+          set -o pipefail
           wget -q https://services.gradle.org/distributions/gradle-8.5-bin.zip -O g.zip
           unzip -q g.zip -d /tmp/gradle
-          /tmp/gradle/gradle-8.5/bin/gradle assembleDebug 2|1 | tee b.log || (echo "=== KOTLIN ERROR ==="; grep -E e: b.log; exit 1)
+          /tmp/gradle/gradle-8.5/bin/gradle assembleDebug --plain | tee b.log || (echo "=== KOTLIN ERROR ==="; grep -E 'e:' b.log; exit 1)
           cp app/build/outputs/apk/debug/app-debug.apk ACamera.apk
     artifacts:
       - ACamera.apk
