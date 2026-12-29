@@ -3,6 +3,11 @@ workflows:
     name: Build ACamera APK
     scripts:
       - name: Build Debug APK
-        script: gradle wrapper && ./gradlew assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk ACamera.apk
+        script: |
+          set -e
+          wget -q https://services.gradle.org/distributions/gradle-8.5-bin.zip -O g.zip
+          unzip -q g.zip -d /tmp/gradle
+          /tmp/gradle/gradle-8.5/bin/gradle assembleDebug --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk ACamera.apk
     artifacts:
       - ACamera.apk
