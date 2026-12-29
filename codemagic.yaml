@@ -8,7 +8,7 @@ workflows:
           echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
           wget -q https://services.gradle.org/distributions/gradle-8.5-bin.zip -O g.zip
           unzip -q g.zip -d /tmp/gradle
-          /tmp/gradle/gradle-8.5/bin/gradle assembleDebug --plain 2>&1 | tee b.log || (tail -n 30 b.log; exit 1)
+          /tmp/gradle/gradle-8.5/bin/gradle assembleDebug --console=plain 2>&1 | tee b.log || (tail -n 30 b.log; exit 1)
           cp app/build/outputs/apk/debug/app-debug.apk ACamera.apk
     artifacts:
       - ACamera.apk
